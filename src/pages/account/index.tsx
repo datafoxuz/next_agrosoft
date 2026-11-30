@@ -66,10 +66,7 @@ const index = ({
     [me.firstname, me.lastname].filter(Boolean).join(" ") ||
     t("main_topics.default_name");
 
-  const changeTab = (id: number) => {
-    setTabId(id);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const changeTab = (id: number) => setTabId(id);
 
   const siteWay = [
     {

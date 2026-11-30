@@ -6,11 +6,22 @@
   position: relative;
 
   &[data-community="true"] {
-    .cards_grid {
-      grid-template-columns: repeat(2, 1fr);
+    max-width: 1240px;
+    margin-inline: auto;
 
-      @media screen and (max-width: variables.$default_laptop_width) {
-        grid-template-columns: repeat(1, 1fr);
+    .cards_grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      min-height: 0;
+      margin-bottom: 48px;
+
+      @media screen and (max-width: variables.$small_laptop_width) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      @media screen and (max-width: variables.$small_tablet_width) {
+        gap: 10px;
+        margin-bottom: 32px;
       }
     }
   }

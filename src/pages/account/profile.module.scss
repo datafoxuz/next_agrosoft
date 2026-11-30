@@ -102,14 +102,15 @@ $line: #e3ebe6;
     flex-direction: column;
     gap: 4px;
 
+    // Tablets/phones: all sections visible at once (no sideways scrolling strip).
     @media screen and (max-width: variables.$small_laptop_width) {
-      flex-direction: row;
-      overflow-x: auto;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
 
-      &::-webkit-scrollbar {
-        display: none;
-      }
+    @media screen and (max-width: variables.$small_tablet_width) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -149,10 +150,15 @@ $line: #e3ebe6;
     }
 
     @media screen and (max-width: variables.$small_laptop_width) {
-      width: auto;
-      flex-shrink: 0;
-      white-space: nowrap;
-      padding: 10px 14px;
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 14px;
+      gap: 8px;
+      background: #f7faf8;
+
+      span {
+        line-height: 1.25;
+      }
     }
   }
 

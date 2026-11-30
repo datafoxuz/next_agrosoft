@@ -3,16 +3,54 @@
 .card_actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   width: 100%;
+  margin-top: auto;
 
   &[data-type="false"] {
     justify-content: center;
   }
 
+  div {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+
+    .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    h5 {
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 140%;
+      color: #6c7a72;
+    }
+  }
+
+  .answer_info {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #f1f3f2;
+
+    h5 {
+      font-weight: 600;
+      color: #6c7a72;
+    }
+
+    &:not([data-checked="0"]) {
+      background-color: #e6f3ec;
+
+      h5 {
+        color: #008842;
+      }
+    }
+  }
+
   @media screen and (max-width: variables.$small_tablet_width) {
-    justify-content: flex-start;
-    flex-wrap: wrap;
     gap: 6px 12px;
 
     div h5 {
@@ -22,30 +60,5 @@
     .answer_info {
       padding: 3px 8px;
     }
-  }
-
-  div {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-
-    .icon {
-      width: 13px;
-      height: 13px;
-    }
-
-    h5 {
-      font-weight: 400;
-      font-size: 14px;
-      line-height: 140%;
-      letter-spacing: 0.25px;
-      color: #2f3330;
-    }
-  }
-
-  .answer_info {
-    padding: 6px 12px;
-    border-radius: 4px;
-    background-color: #e6f3ec;
   }
 }

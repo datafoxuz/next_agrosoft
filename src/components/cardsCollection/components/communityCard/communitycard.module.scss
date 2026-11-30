@@ -1,81 +1,82 @@
 @use "../../../../styles/variables" as variables;
 
+// Question card: thumbnail (only when the question has a photo) + title + meta.
 .card {
   display: flex;
-  max-width: 593px;
-  gap: 24px;
-  align-items: center;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid #e3ebe6;
+  background: #fff;
+  text-align: left;
   cursor: pointer;
-  margin-inline: auto;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
-  @media screen and (max-width: variables.$default_laptop_width) {
-    max-width: 100%;
-    width: 100%;
+  &:hover {
+    border-color: #b0dac4;
+    box-shadow: 0 10px 26px rgba(0, 56, 27, 0.08);
+    transform: translateY(-2px);
   }
 
-  // Phones: compact row (small thumbnail + text); no placeholder when there is no photo.
-  @media screen and (max-width: variables.$small_tablet_width) {
-    gap: 14px;
-    align-items: flex-start;
-    text-align: left;
-    padding: 14px;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid #e3ebe6;
-
-    &[data-noimg="true"] .image {
-      display: none;
-    }
+  &[data-noimg="true"] .image {
+    display: none;
   }
 
   .image {
-    width: 220px;
-    height: 137px;
-    border-radius: 144px;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    border-radius: 16px;
     object-fit: cover;
     object-position: center;
-
-    @media screen and (max-width: variables.$default_laptop_width) {
-      flex: 4;
-    }
-
-    @media screen and (max-width: variables.$small_tablet_width) {
-      flex: 0 0 88px;
-      width: 88px;
-      height: 88px;
-      border-radius: 14px;
-    }
   }
 
   .card_infos {
-    @media screen and (max-width: variables.$default_laptop_width) {
-      flex: 6;
-    }
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: stretch;
 
     .description {
-      width: 349px;
-      @extend %main-text-16;
-      margin-bottom: 16px;
-      color: #232624;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #1a1d1b;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
 
-      @media screen and (max-width: variables.$small_laptop_width) {
-        width: 100%;
-      }
+  @media screen and (max-width: variables.$small_tablet_width) {
+    gap: 14px;
+    padding: 14px;
+    border-radius: 18px;
+
+    &:hover {
+      transform: none;
     }
 
-    @media screen and (max-width: variables.$small_tablet_width) {
-      flex: 1;
-      min-width: 0;
-      height: fit-content;
+    .image {
+      flex: 0 0 84px;
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+    }
+
+    .card_infos {
+      gap: 10px;
 
       .description {
         font-size: 15px;
         line-height: 1.4;
-        margin-bottom: 10px;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
       }
     }
   }
