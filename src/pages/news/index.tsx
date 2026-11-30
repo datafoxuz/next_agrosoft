@@ -57,13 +57,10 @@ export async function getServerSideProps({
   const page = query.page || 1;
   const searchVal = query.search || "";
   let articlesData;
-  if (searchVal.length) {
-    articlesData = await request(`/articles-with-pagination?search=${searchVal}`, "GET", null, { locale });
-  } else {
-    articlesData = await request(
-      `/articles/articles-with-pagination?page=${page}&per_page=10`, "GET", null, { locale }
-    );
-  }
+  const qs = new URLSearchParams({ page: String(page), per_page: "10" });
+  if (searchVal) qs.set("search", String(searchVal));
+  if (query.sort) qs.set("sort", String(query.sort));
+  articlesData = await request(`/articles/articles-with-pagination?${qs.toString()}`, "GET", null, { locale });
 
   if (isEmptyExtraPage(query.page, articlesData.data, "articles")) return { notFound: true };
 

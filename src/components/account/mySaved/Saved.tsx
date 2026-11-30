@@ -34,7 +34,7 @@ const Saved = ({ data }: { data: data }) => {
 
   function handleChangeTab(type: string) {
     setContentTab(type)
-    router.push(`${router.pathname}?tab=4&type=${type}`);
+    router.push(`${router.pathname}?tab=3&type=${type}`);
   }
 
   return (

@@ -1,6 +1,8 @@
 import { useTranslation } from "next-i18next";
 import { SwipeableDrawer } from "@mui/material";
 import React, { useState } from "react";
+import { useRouter } from "next/router";
+import { SORT_OPTIONS, applySort } from "../secondNavbar/components/filterManu/FilterMenu";
 
 //style
 import styles from "./sortdrawer.module.scss";
@@ -9,7 +11,8 @@ import FilterAltIcon from "@mui/icons-material/FilterAlt";
 
 const SortDrawer = () => {
   const { t } = useTranslation("common");
-  const [tabId, setTabId] = useState(1);
+  const router = useRouter();
+  const current = String(router.query.sort || "new");
 
   //navigate
 
@@ -32,28 +35,6 @@ const SortDrawer = () => {
       setState({ ...state, [anchor]: open });
     };
 
-  const tabItems = [
-    {
-      text: "Популярные сейчас",
-      index: 1,
-      filter: "popular",
-    },
-    {
-      text: "Новинки",
-      index: 2,
-      filter: "new",
-    },
-    {
-      text: "Самые скачиваемые",
-      index: 3,
-      filter: "downloaded",
-    },
-    {
-      text: "Набирающие популярносить",
-      index: 4,
-      filter: "growing",
-    },
-  ];
 
   return (
     <div className={styles.burger_menu}>
@@ -71,13 +52,17 @@ const SortDrawer = () => {
             <h3 className={styles.title}>{t("second_navbar.sort_modal.title")}</h3>
 
             <div className={styles.sort_items}>
-              {tabItems.map((item, index) => (
+              {SORT_OPTIONS.map((item) => (
                 <p
-                  className={`${styles.item} ${
-                    tabId === item.index ? styles.item_active : ``
-                  } `}
+                  key={item.key}
+                  role="button"
+                  className={`${styles.item} ${current === item.key ? styles.item_active : ``} `}
+                  onClick={() => {
+                    applySort(router, item.key);
+                    setState({ bottom: false });
+                  }}
                 >
-                  {item.text}
+                  {t(item.label)}
                 </p>
               ))}
             </div>

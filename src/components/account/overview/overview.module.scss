@@ -10,15 +10,15 @@ $line: #e3ebe6;
 .overview {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 /* ---------- Header ---------- */
 .hero {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 32px;
+  gap: 24px;
+  padding: 22px 28px;
   border-radius: 24px;
   background: linear-gradient(135deg, #00381b 0%, #0d5a33 100%);
   color: #fff;
@@ -47,8 +47,8 @@ $line: #e3ebe6;
 
 .avatar {
   flex-shrink: 0;
-  width: 112px;
-  height: 112px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background-color: $green-soft;
   background-size: cover;
@@ -146,7 +146,7 @@ $line: #e3ebe6;
 
 /* ---------- Completion ---------- */
 .progress_card {
-  padding: 18px 24px;
+  padding: 14px 22px;
   border-radius: 18px;
   background: #fff7ef;
   border: 1px solid #fde1c6;
@@ -184,7 +184,7 @@ $line: #e3ebe6;
 
 /* ---------- Info card ---------- */
 .card {
-  padding: 28px;
+  padding: 20px 24px;
   border-radius: 24px;
   border: 1px solid $line;
   background: #fff;
@@ -198,7 +198,7 @@ $line: #e3ebe6;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 
   h3 {
     font-family: Montserrat, sans-serif;
@@ -243,7 +243,7 @@ $line: #e3ebe6;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 16px;
+  padding: 12px 14px;
   border-radius: 16px;
   background: #f7faf8;
 }
@@ -283,5 +283,111 @@ $line: #e3ebe6;
     font-weight: 400;
     color: #a3aea8;
     font-style: italic;
+  }
+}
+
+/* ---------- Compact (fits a phone screen without scrolling) ---------- */
+@media screen and (max-width: variables.$small_tablet_width) {
+  .overview {
+    gap: 12px;
+  }
+
+  .hero {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 22px;
+    border-width: 3px;
+  }
+
+  .hero_info {
+    flex: 1;
+  }
+
+  .name {
+    justify-content: flex-start;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 13px;
+
+    span:nth-child(n + 3) {
+      display: none;
+    }
+  }
+
+  .edit_btn {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .progress_card {
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  .progress_head {
+    font-size: 12px;
+    margin-bottom: 8px;
+
+    p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  .card_head {
+    margin-bottom: 10px;
+
+    h3 {
+      font-size: 14px;
+    }
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .item {
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .item_icon {
+    display: none;
+  }
+
+  .item_label {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .item_value {
+    font-size: 13px;
   }
 }

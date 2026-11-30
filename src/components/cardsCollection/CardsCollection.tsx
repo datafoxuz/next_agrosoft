@@ -33,6 +33,17 @@ const CardsCollection = ({
   const [currentPage, setCurrentPage] = useState<number>(1);
   const isPhone = useMediaQuery("(max-width:600px)");
 
+  // Page links keep the current search / sort.
+  const pageHref = (page?: number | null) => {
+    const base = router.pathname.includes("[") ? router.asPath.split("?")[0] : router.pathname;
+    const q = new URLSearchParams();
+    if (router.query.search) q.set("search", String(router.query.search));
+    if (router.query.sort) q.set("sort", String(router.query.sort));
+    if (page && page > 1) q.set("page", String(page));
+    const qs = q.toString();
+    return qs ? `${base}?${qs}` : base;
+  };
+
   useEffect(() => {
     const currentPageValue = router.query.page ? Number(router.query.page) : 1;
     setCurrentPage(currentPageValue);
@@ -71,7 +82,7 @@ const CardsCollection = ({
           renderItem={(item) => (
             <PaginationItem
               component={Link}
-              href={item.page && item.page > 1 ? `${router.pathname.includes("[") ? router.asPath.split("?")[0] : router.pathname}?page=${item.page}` : (router.pathname.includes("[") ? router.asPath.split("?")[0] : router.pathname)}
+              href={pageHref(item.page)}
               {...item}
             />
           )}

@@ -10,7 +10,7 @@ import { useMyContext } from "@/hooks/useMyContext";
 import {handleNavigate } from "@/utils/helperFunctions";
 import dynamic from "next/dynamic";
 
-const FilterMenu = dynamic(() => import(("./components/filterManu/FilterMenu")))
+const FilterMenu = dynamic<{ active?: boolean; onClose?: () => void }>(() => import("./components/filterManu/FilterMenu"));
 
 import styles from "./secondnavbar.module.scss";
 
@@ -161,7 +161,7 @@ const SecondNavbar = ({
                     />
                   </button>
                   {isOpen.filter2 ? (
-                    <FilterMenu/>
+                    <FilterMenu onClose={() => setIsOpen((p) => ({ ...p, filter2: false }))} />
                   ) : null}
                 </div>
               ))}
@@ -187,7 +187,9 @@ const SecondNavbar = ({
                     height={18}
                   />
                 </button>
-                {isOpen.filter2 ? <FilterMenu /> : null}
+                {isOpen.filter2 ? (
+                  <FilterMenu onClose={() => setIsOpen((p) => ({ ...p, filter2: false }))} />
+                ) : null}
               </div>
             )}
 

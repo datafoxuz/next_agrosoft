@@ -26,7 +26,8 @@ const Layout = ({ children }: LayoutProps) => {
       <div>{children}</div>
       {pathname == "/login" ||
       pathname == "/registration" ||
-      pathname == "/new-password" ? null : (
+      pathname == "/new-password" ||
+      pathname.startsWith("/account") ? null : (
         <Footer />
       )}
     </div>

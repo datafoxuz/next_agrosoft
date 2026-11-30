@@ -11,7 +11,6 @@ import { data } from "@/data/interfaces";
 import { useMyContext } from "@/hooks/useMyContext";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import LogoutModal from "@/components/logoutModal/LogoutModal";
@@ -23,24 +22,15 @@ import ProfileOverview, {
 
 import styles from "./profile.module.scss";
 
-const SNavbar = dynamic(
-  () => import("@/components/secondNavbar/SecondNavbar"),
-  { ssr: false }
-);
 const MyProducts = dynamic(() => import("../../components/account/myProducts/MyProducts"), {
   ssr: false,
 });
 const Saved = dynamic(() => import("../../components/account/mySaved/Saved"), {
   ssr: false,
 });
-const PersonalInfo = dynamic(
-  () => import("../../components/account/personalInfo/PersonalInfo"),
-  { ssr: false }
-);
-const AddintionalInfo = dynamic(
-  () => import("../../components/account/addintionalInfo/AddintionalInfo"),
-  { ssr: false }
-);
+const ProfileForm = dynamic(() => import("../../components/account/profileForm/ProfileForm"), {
+  ssr: false,
+});
 const ErrorPage = dynamic(() => import("../_error"));
 
 const index = ({
@@ -58,7 +48,7 @@ const index = ({
   // ?tab=3 deep-links straight to a section (1..5)
   const [tabId, setTabId] = useState<number>(() => {
     const n = Number(router.query.tab);
-    return n >= 1 && n <= 5 ? n : 1;
+    return n >= 1 && n <= 4 ? n : 1;
   });
   const [isLogoutOpen, setIsLogoutOpen] = useState<boolean>(false);
   const me: ProfileUser = ctxUser?.data?.user ?? user?.data?.user ?? {};
@@ -68,33 +58,16 @@ const index = ({
 
   const changeTab = (id: number) => setTabId(id);
 
-  const siteWay = [
-    {
-      title: t("main_topics.main_page"),
-      url: "/",
-    },
-    {
-      title: t("main_topics.acc_info"),
-      url: "/account",
-    },
-  ];
-
   const sidebarLinks = [
     { title: t("account.overview.title"), tabId: 1, icon: <PersonOutlineIcon /> },
     { title: t("account.personal_info.title"), tabId: 2, icon: <BadgeOutlinedIcon /> },
-    { title: t("account.other_info.title"), tabId: 3, icon: <InfoOutlinedIcon /> },
-    { title: t("account.saved.title"), tabId: 4, icon: <BookmarkBorderIcon /> },
-    { title: t("account.my_products.title"), tabId: 5, icon: <Inventory2OutlinedIcon /> },
+    { title: t("account.saved.title"), tabId: 3, icon: <BookmarkBorderIcon /> },
+    { title: t("account.my_products.title"), tabId: 4, icon: <Inventory2OutlinedIcon /> },
   ];
 
   return status === 200 ? (
     <SEO metaTitle={`${t("main_topics.acc_info")}`} noindex>
       <div className={styles.profile}>
-        <SNavbar
-          siteWay={siteWay}
-          title={`${t("main_topics.acc_info")}`}
-          account
-        />
 
         <div className={styles.profile_wrapper}>
           <aside className={styles.sidebar}>
@@ -135,12 +108,10 @@ const index = ({
             {tabId == 1 ? (
               <ProfileOverview user={me} onEdit={changeTab} />
             ) : tabId == 2 ? (
-              <PersonalInfo />
+              <ProfileForm />
             ) : tabId == 3 ? (
-              <AddintionalInfo />
-            ) : tabId == 4 ? (
               <Saved data={saved} />
-            ) : tabId == 5 ? (
+            ) : tabId == 4 ? (
               <MyProducts />
             ) : null}
           </div>

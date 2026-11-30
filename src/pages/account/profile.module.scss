@@ -18,7 +18,8 @@ $line: #e3ebe6;
     align-items: start;
     gap: 32px;
     padding-inline: 30px;
-    margin-bottom: 120px;
+    padding-top: 28px;
+    margin-bottom: 28px;
 
     @media screen and (max-width: variables.$small_laptop_width) {
       grid-template-columns: minmax(0, 1fr);
@@ -26,8 +27,10 @@ $line: #e3ebe6;
     }
 
     @media screen and (max-width: variables.$default_tablet_width) {
-      padding-inline: 20px;
-      margin-bottom: 72px;
+      padding-inline: 12px;
+      padding-top: 8px;
+      margin-bottom: 12px;
+      gap: 8px;
     }
   }
 
@@ -199,7 +202,7 @@ $line: #e3ebe6;
 
   /* ---------- Tab content ---------- */
   .content {
-    padding: 32px;
+    padding: 22px 28px;
     border-radius: 24px;
     border: 1px solid $line;
     background: #fff;
@@ -219,7 +222,7 @@ $line: #e3ebe6;
 
     .title {
       @extend %snavbar-title;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
     }
 
     .tab_titles {
@@ -256,7 +259,7 @@ $line: #e3ebe6;
       display: flex;
       align-items: center;
       gap: 20px;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
 
       .image_label {
         display: flex;
@@ -280,8 +283,8 @@ $line: #e3ebe6;
       }
 
       .account_image {
-        width: 104px;
-        height: 104px;
+        width: 76px;
+        height: 76px;
         border-radius: 50%;
         background-color: $green-soft;
         background-position: center;
@@ -298,8 +301,12 @@ $line: #e3ebe6;
 
     .form {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 18px;
+
+      @media screen and (max-width: variables.$small_laptop_width) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
 
       @media screen and (max-width: variables.$small_tablet_width) {
         grid-template-columns: minmax(0, 1fr);
@@ -320,7 +327,7 @@ $line: #e3ebe6;
         input,
         select {
           width: 100%;
-          padding: 14px 18px;
+          padding: 11px 16px;
           font-size: 16px;
           color: $text;
           border: 1px solid #d5ddd8;
@@ -343,14 +350,10 @@ $line: #e3ebe6;
 
         select {
           cursor: pointer;
-          flex: 1 1 180px;
+          flex: none;
+          height: auto;
         }
 
-        // location row + address take the full width
-        &:has(.selects),
-        &:has(#address) {
-          grid-column: 1 / -1;
-        }
       }
 
       .selects {
@@ -386,6 +389,152 @@ $line: #e3ebe6;
 
         .load_btn {
           @extend %load-button;
+        }
+      }
+    }
+  }
+}
+
+/* ---------- Phones: one icon row for sections, compact forms (page fits the screen) ---------- */
+@media screen and (max-width: variables.$small_tablet_width) {
+  .profile {
+    .sidebar {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 16px;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      flex: 1;
+    }
+
+    .item {
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 2px;
+      font-size: 10px;
+      line-height: 1.15;
+      text-align: center;
+      border-radius: 12px;
+      background: transparent;
+
+      svg {
+        font-size: 20px;
+      }
+
+      span {
+        line-height: 1.15;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    .logout {
+      display: flex;
+      margin: 0;
+      padding: 0 0 0 4px;
+      border-top: none;
+      border-left: 1px solid #e3ebe6;
+
+      button {
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 3px !important;
+        width: 56px;
+        padding: 8px 2px;
+        font-size: 10px;
+
+        svg {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .content {
+      padding: 14px;
+      border-radius: 18px;
+
+      .title {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .image_container {
+        margin-bottom: 8px;
+
+        .image_label {
+          gap: 12px;
+
+          p {
+            padding: 7px 12px;
+            font-size: 13px;
+          }
+        }
+
+        .account_image {
+          width: 48px;
+          height: 48px;
+        }
+      }
+
+      .form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 10px;
+
+        .input_label {
+          gap: 4px;
+
+          label {
+            font-size: 12px;
+          }
+
+          input,
+          select {
+            padding: 9px 11px;
+            font-size: 15px;
+            border-radius: 12px;
+          }
+        }
+
+        .selects {
+          gap: 8px;
+          flex-wrap: nowrap;
+
+          select {
+            flex: 1 1 0;
+            min-width: 0;
+          }
+        }
+
+        .button_wrapper {
+          padding-top: 2px;
+          gap: 8px;
+          flex-wrap: nowrap;
+
+          .two_buttons {
+            flex: 1;
+            flex-wrap: nowrap;
+            gap: 8px;
+          }
+
+          button {
+            flex: 1;
+            padding: 9px 10px;
+            font-size: 14px;
+          }
+
+          .cancel_button {
+            padding: 9px 10px;
+            font-size: 14px;
+          }
         }
       }
     }

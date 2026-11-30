@@ -169,7 +169,7 @@ const ProfileOverview = ({
       <section className={styles.card}>
         <div className={styles.card_head}>
           <h3>{t("account.other_info.title")}</h3>
-          <button type="button" className={styles.link_btn} onClick={() => onEdit(3)}>
+          <button type="button" className={styles.link_btn} onClick={() => onEdit(2)}>
             <EditOutlinedIcon />
             {t("account.overview.edit")}
           </button>

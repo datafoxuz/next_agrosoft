@@ -69,16 +69,13 @@ export async function getServerSideProps({
   locale: string;
 }) {
   const page = query.page || 1;
-  const search = query.search || "";
   let blogsData;
 
-  if (search.length) {
-    blogsData = await request(`/blog-search?q=${search}`, "GET", null, { locale });
-  } else {
-    blogsData = await request(
-      `/blogs/blogs-with-pagination?page=${page}&per_page=10`, "GET", null, { locale }
-    );
-  }
+  // One list endpoint for paging, ?search= and ?sort= (the old *-search routes never existed -> 500).
+  const qs = new URLSearchParams({ page: String(page), per_page: "10" });
+  if (query.search) qs.set("search", String(query.search));
+  if (query.sort) qs.set("sort", String(query.sort));
+  blogsData = await request(`/blogs/blogs-with-pagination?${qs.toString()}`, "GET", null, { locale });
 
   if (isEmptyExtraPage(query.page, blogsData.data, "blogs")) return { notFound: true };
 
