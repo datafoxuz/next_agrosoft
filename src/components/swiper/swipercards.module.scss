@@ -12,3 +12,10 @@
     }
   }
 }
+
+@media screen and (max-width: variables.$small_tablet_width) {
+  .swiper_slide {
+    width: 82%;
+    padding: 0 0 8px;
+  }
+}

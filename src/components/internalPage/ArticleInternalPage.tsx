@@ -1,7 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { hasImage, imageOr } from "@/lib/image";
-import { RWebShare } from "react-web-share";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { toast } from "react-toastify";
@@ -18,6 +17,8 @@ import { article } from "@/data/interfaces/articles";
 import styles from "./internalPage.module.scss";
 
 import TurnedInNotIcon from "@mui/icons-material/TurnedInNot";
+import BookmarkIcon from "@mui/icons-material/Bookmark";
+import logo from "@/assets/icons/logo_white.svg";
 import ShareIcon from "@mui/icons-material/Share";
 
 type ArticleInternalPageProps = {
@@ -51,6 +52,19 @@ const ArticleInternalPage = ({
   const router = useRouter();
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+
+  // Button state: is this item already in the user's saved list?
+  useEffect(() => {
+    const token = typeof window !== "undefined" ? localStorage.getItem("userToken") : null;
+    if (!token) return;
+    request(`/saved-modules/check?module_name=${type}&module_id=${data.id}`, "GET", null, {
+      retries: 1,
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(({ data: res }) => setIsSaved(Boolean(res?.data?.saved)))
+      .catch(() => undefined);
+  }, [type, data.id]);
 
   // Images inside the article (news only), without repeating the main image.
   const innerImages = useMemo(
@@ -86,54 +100,45 @@ const ArticleInternalPage = ({
     : plainContent;
   const metaDescription = stripHtml(data.seo?.description || bodyText).slice(0, 160);
 
+  /** Save / remove from saved (needs login). */
   async function handleSave(): Promise<void> {
-    if (!user?.success) {
-      await router.push("/login");
-      return;
-    }
-
     const userToken = localStorage.getItem("userToken");
-
-    if (!userToken) {
+    if (!user?.success || !userToken) {
       await router.push("/login");
       return;
     }
 
     try {
       setIsLoading(true);
-
-      const { response } = await request(
-        "/saved-modules/add",
+      await request(
+        isSaved ? "/saved-modules/remove" : "/saved-modules/add",
         "POST",
-        JSON.stringify({
-          module_name: type,
-          module_id: data.id,
-        }),
-        {
-          locale: router.locale,
-          headers: {
-            Authorization: `Bearer ${userToken}`,
-            "Content-Type": "application/json",
-          },
-        }
+        JSON.stringify({ module_name: type, module_id: data.id }),
+        { locale: router.locale, retries: 1, headers: { Authorization: `Bearer ${userToken}` } }
       );
-
-      if (response.status === 200 || response.status === 201) {
-        toast.success(t("messages.saved"));
-      } else if (
-        response.status === 409 ||
-        response.status === 422 ||
-        response.status === 500
-      ) {
-        toast.warning(t("messages.already_saved"));
-      } else {
-        toast.error(`Xatolik. Status: ${response.status}`);
-      }
+      setIsSaved(!isSaved);
+      toast.success(isSaved ? t("messages.unsaved") : t("messages.saved"));
     } catch (error) {
       console.error(error);
       toast.error(t("messages.save_error"));
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  /** Native share sheet on phones; copy the link elsewhere. */
+  async function handleShare(): Promise<void> {
+    const url = `https://agrosoft.uz/${router.locale || "uz"}${router.asPath.split("?")[0]}`;
+    const shareData = { title: stripHtml(data.title), text: stripHtml(data.title), url };
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      toast.success(t("messages.link_copied"));
+    } catch {
+      // user closed the share sheet
     }
   }
 
@@ -168,26 +173,24 @@ const ArticleInternalPage = ({
           <div className={styles.events}>
             <button
               type="button"
-              className={isLoading ? styles.load_button : ""}
+              className={styles.event_btn}
+              data-active={isSaved}
               onClick={handleSave}
               disabled={isLoading}
+              aria-pressed={isSaved}
             >
-              <TurnedInNotIcon className={styles.icon} />
-              {t("buttons.save")}
+              {isSaved ? <BookmarkIcon className={styles.icon} /> : <TurnedInNotIcon className={styles.icon} />}
+              <span>{isSaved ? t("buttons.saved") : t("buttons.save")}</span>
             </button>
 
-            <RWebShare
-              data={{
-                text: plainContent.slice(0, 300),
-                url: `https://agrosoft.uz${router.asPath}`,
-                title: stripHtml(data.title),
-              }}
-            >
-              <button type="button">
-                <ShareIcon className={styles.icon} />
-                {t("buttons.share")}
-              </button>
-            </RWebShare>
+            <span className={styles.event_logo} aria-hidden="true">
+              <Image src={logo.src} alt="" width={44} height={48} />
+            </span>
+
+            <button type="button" className={styles.event_btn} onClick={handleShare}>
+              <ShareIcon className={styles.icon} />
+              <span>{t("buttons.share")}</span>
+            </button>
           </div>
         </div>
 

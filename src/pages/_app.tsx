@@ -35,7 +35,7 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Layout>
-        <Script id="gtm-script" strategy="afterInteractive">
+        <Script id="gtm-script" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){
               w[l]=w[l]||[];
@@ -55,7 +55,7 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        <Script id="fb-pixel" strategy="afterInteractive">
+        <Script id="fb-pixel" strategy="lazyOnload">
           {`
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -78,9 +78,9 @@ function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
           style={{display:"none"}}
           src="https://www.facebook.com/tr?id=873501004292423&ev=PageView&noscript=1"
         /></noscript>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=G-JWRJEZ358E`} strategy="afterInteractive" />
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=G-JWRJEZ358E`} strategy="lazyOnload" />
 
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag() {

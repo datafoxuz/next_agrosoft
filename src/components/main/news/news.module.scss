@@ -81,3 +81,26 @@
     }
   }
 }
+
+@media screen and (max-width: variables.$small_tablet_width) {
+  .main_news {
+    padding-bottom: 64px;
+
+    .news_title {
+      margin-bottom: 28px;
+    }
+
+    .new_wrapper {
+      gap: 28px;
+
+      .news_section {
+        width: 100%;
+
+        .news_list {
+          padding-bottom: 16px;
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+}

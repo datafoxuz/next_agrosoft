@@ -78,3 +78,37 @@
     }
   }
 }
+
+// Phones: clean 2x2 grid, circles never overlap.
+@media screen and (max-width: variables.$small_tablet_width) {
+  .main_top_cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    width: auto;
+    max-width: 360px;
+    padding-inline: 20px;
+    margin: -72px auto 56px;
+    align-items: start;
+
+    .top_card {
+      width: auto;
+      margin: 0;
+
+      .card_image {
+        width: 100%;
+        max-width: 140px;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        margin-bottom: 10px;
+        box-shadow: 0 6px 18px rgba(0, 56, 27, 0.12);
+      }
+
+      .card_title {
+        font-size: 14px;
+        line-height: 1.3;
+      }
+    }
+  }
+}

@@ -10,8 +10,8 @@ import styles from "@/pages/account/profile.module.scss";
 
 const Saved = ({ data }: { data: data }) => {
   const { t } = useTranslation("common");
-  const [contentTab, setContentTab] = useState<string>("blogs");
-  const router = useRouter()
+  const router = useRouter();
+  const [contentTab, setContentTab] = useState<string>(String(router.query.type || "blogs"));
 
   const contentTabLinks = [
     {
@@ -34,9 +34,7 @@ const Saved = ({ data }: { data: data }) => {
 
   function handleChangeTab(type: string) {
     setContentTab(type)
-    router.push(
-      `${router.pathname}?type=${type}`
-    );
+    router.push(`${router.pathname}?tab=4&type=${type}`);
   }
 
   return (

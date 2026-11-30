@@ -131,3 +131,41 @@
     }
   }
 }
+
+// Phones: a rounded card instead of a pill — the 120px radius squeezed the text.
+@media screen and (max-width: variables.$small_tablet_width) {
+  .main_community {
+    padding: 48px 20px 40px;
+    border-radius: 32px;
+    margin-bottom: 72px;
+
+    .top_cotton_img {
+      width: 96px;
+      height: 70px;
+      top: -32px;
+      right: 8px;
+    }
+
+    .community_text {
+      margin-bottom: 24px;
+    }
+
+    .community_questions {
+      margin-bottom: 28px;
+
+      .question {
+        font-size: 15px;
+        line-height: 1.4;
+        padding-block: 14px;
+
+        .text {
+          margin-bottom: 8px;
+        }
+      }
+    }
+
+    .leaf_small_img {
+      display: none;
+    }
+  }
+}

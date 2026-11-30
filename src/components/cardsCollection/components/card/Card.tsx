@@ -31,7 +31,7 @@ const Card = ({
   // Real <a href> so search engines can crawl detail pages.
   let href: string;
   if (account) {
-    href = `${account}/${item.slug}`;
+    href = `/${account}/${item.slug}`;
   } else if (router.query.product) {
     href = `/market/${router.query.product}/${item.slug}`;
   } else {

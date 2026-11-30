@@ -64,11 +64,31 @@
 
     @media screen and (max-width: variables.$small_tablet_width) {
       grid-template-columns: repeat(1, 1fr);
+      gap: 10px;
+      margin-bottom: 32px;
     }
+  }
+
+  @media screen and (max-width: variables.$small_tablet_width) {
+    padding-inline: 16px;
+    margin-bottom: 56px;
   }
 
   .pagination {
     display: flex;
     justify-content: center;
+
+    ul {
+      flex-wrap: nowrap;
+    }
+
+    @media screen and (max-width: variables.$small_tablet_width) {
+      :global(.MuiPaginationItem-root) {
+        min-width: 30px;
+        height: 30px;
+        margin: 0 1px;
+        font-size: 13px;
+      }
+    }
   }
 }

@@ -11,7 +11,17 @@
   }
 
   @media screen and (max-width: variables.$small_tablet_width) {
-    justify-content: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+
+    div h5 {
+      font-size: 12px;
+    }
+
+    .answer_info {
+      padding: 3px 8px;
+    }
   }
 
   div {

@@ -57,3 +57,22 @@
     }
   }
 }
+
+@media screen and (max-width: variables.$small_tablet_width) {
+  .card {
+    width: 100%;
+    border-radius: 28px;
+
+    .card_image {
+      width: 100%;
+      height: 220px;
+      border-radius: 28px 28px 0 0;
+    }
+
+    .card_desc {
+      height: auto;
+      min-height: 96px;
+      padding: 16px 18px 20px;
+    }
+  }
+}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import CardActions from "./cardActions/CardActions";
 import Image from "next/image";
-import { DEFAULT_COVER, imageOr } from "@/lib/image";
+import { DEFAULT_COVER, hasImage, imageOr } from "@/lib/image";
 import styles from "./communitycard.module.scss";
 
 const CommunityCard = ({ data }: { data: card }) => {
@@ -17,6 +17,7 @@ const CommunityCard = ({ data }: { data: card }) => {
     <Link
       href={`/community/${data.slug}`}
       className={styles.card}
+      data-noimg={!hasImage(data.image) || imageError}
       style={{ color: "inherit", textDecoration: "none" }}
     >
       <Image

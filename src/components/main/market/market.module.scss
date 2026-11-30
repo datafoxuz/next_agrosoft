@@ -77,3 +77,29 @@
     }
   }
 }
+
+// Phones: the orange banner stays inside the screen.
+@media screen and (max-width: variables.$small_tablet_width) {
+  .main_market {
+    padding-block: 48px;
+    margin-bottom: 64px;
+
+    .main_desc {
+      padding-inline: 20px;
+      margin-bottom: 28px;
+    }
+
+    .market_section {
+      margin: 0 16px 28px;
+      border-radius: 28px;
+      overflow: hidden;
+
+      .section_title {
+        margin: 0;
+        padding: 44px 20px;
+        border-radius: 0;
+        font-size: 20px;
+      }
+    }
+  }
+}

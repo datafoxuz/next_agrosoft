@@ -13,9 +13,19 @@
     width: 100%;
   }
 
+  // Phones: compact row (small thumbnail + text); no placeholder when there is no photo.
   @media screen and (max-width: variables.$small_tablet_width) {
-    flex-direction: column;
-    text-align: center;
+    gap: 14px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 14px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #e3ebe6;
+
+    &[data-noimg="true"] .image {
+      display: none;
+    }
   }
 
   .image {
@@ -30,9 +40,10 @@
     }
 
     @media screen and (max-width: variables.$small_tablet_width) {
-      width: 330px;
-      height: 205px;
-      flex: auto;
+      flex: 0 0 88px;
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
     }
   }
 
@@ -53,8 +64,19 @@
     }
 
     @media screen and (max-width: variables.$small_tablet_width) {
-      flex: auto;
+      flex: 1;
+      min-width: 0;
       height: fit-content;
+
+      .description {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
     }
   }
 }

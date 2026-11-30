@@ -3,6 +3,7 @@ import Card, { cardTitle } from "./components/card/Card";
 import React, { useEffect, useState } from "react";
 import Pagination from "@mui/material/Pagination";
 import PaginationItem from "@mui/material/PaginationItem";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import Link from "next/link";
 import CommunityCard from "./components/communityCard/CommunityCard";
 import { useRouter } from "next/router";
@@ -30,6 +31,7 @@ const CardsCollection = ({
   const router = useRouter();
 
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const isPhone = useMediaQuery("(max-width:600px)");
 
   useEffect(() => {
     const currentPageValue = router.query.page ? Number(router.query.page) : 1;
@@ -64,6 +66,8 @@ const CardsCollection = ({
           count={meta.pageCount}
           page={meta.currentPage}
           className={styles.pagination}
+          siblingCount={isPhone ? 0 : 1}
+          size={isPhone ? "small" : "medium"}
           renderItem={(item) => (
             <PaginationItem
               component={Link}

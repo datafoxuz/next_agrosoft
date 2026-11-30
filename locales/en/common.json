@@ -34,7 +34,8 @@
     "filter": "Apply filter",
     "save_changes": "Save changes",
     "change": "Change",
-    "exit": "Exit"
+    "exit": "Exit",
+    "saved": "Saved"
   },
   "main": {
     "menu": "Menu",
@@ -292,7 +293,9 @@
     "answer_created": "Your answer has been added",
     "answer_failed": "Failed to send the answer",
     "question_failed": "Failed to send the question",
-    "nothing_found": "Nothing found"
+    "nothing_found": "Nothing found",
+    "unsaved": "Removed from saved",
+    "link_copied": "Link copied"
   },
   "about_page": {
     "eyebrow": "About us",

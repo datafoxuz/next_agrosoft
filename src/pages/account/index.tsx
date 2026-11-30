@@ -173,10 +173,10 @@ export async function getServerSideProps({
   const auth = { Authorization: `Bearer ${cookies.userToken}` };
   try {
     const moduleName =
-      query.type == "news" ? "articles" : query.type ? query.type : "blogs";
+      query.type == "news" ? "articles" : ["blogs", "deceases", "products"].includes(String(query.type)) ? String(query.type) : "blogs";
     const [userData, mySaved] = await Promise.all([
       request(`/users/about-me`, "GET", null, { locale, headers: auth }),
-      request(`/saved-modules/getByModule?module_name=${moduleName}`, "GET", null, {
+      request(`/saved-modules/getByModule?module_name=${encodeURIComponent(moduleName)}`, "GET", null, {
         locale,
         headers: auth,
       }).catch(() => null),

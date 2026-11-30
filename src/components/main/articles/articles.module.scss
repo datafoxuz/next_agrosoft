@@ -66,3 +66,15 @@
     }
   }
 }
+
+@media screen and (max-width: variables.$small_tablet_width) {
+  .main_l_articles {
+    margin-bottom: 64px;
+
+    .articles_left_section .articles_title {
+      max-width: none;
+      margin-bottom: 20px;
+      padding-inline: 20px;
+    }
+  }
+}

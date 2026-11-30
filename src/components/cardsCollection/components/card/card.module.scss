@@ -47,4 +47,48 @@
     letter-spacing: 0.25px;
     color: #232624;
   }
+
+  // Phones: thumbnail left, text right — a list instead of one huge oval per screen.
+  @media screen and (max-width: variables.$small_tablet_width) {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 14px;
+    align-items: start;
+    text-align: left;
+    padding: 12px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #e3ebe6;
+
+    .image {
+      grid-row: 1 / span 3;
+      width: 112px;
+      height: 84px;
+      margin: 0;
+      border-radius: 14px;
+    }
+
+    .location {
+      justify-content: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .title {
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 600;
+      margin: 0 0 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price {
+      text-align: left;
+      font-weight: 600;
+      color: #008842;
+    }
+  }
 }

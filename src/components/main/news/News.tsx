@@ -28,10 +28,10 @@ const News = ({ data }: { data: ArticlesApiResponse }) => {
         <h2 className={styles.news_title}>{t("main.news.title")}</h2>
         <div className={styles.new_wrapper}>
           {newCard?.length ? (
-            <SwiperCard cardDate="12.04.2023" data={newCard[0]} single/>
+            <SwiperCard cardDate={newCard[0].created_at} data={newCard[0]} single />
           ) : null}
           <div className={styles.news_section}>
-            {data.data.articles.slice(0, 3).map((item, index) => (
+            {data.data.articles.slice(1, 4).map((item, index) => (
               <div className={styles.news_list} key={index}>
                 <Link href={`/news/${item.slug}`} className={styles.news_item}>
                   {item.title}

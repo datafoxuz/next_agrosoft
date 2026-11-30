@@ -4,26 +4,30 @@
 
 @font-face {
   font-family: Montserrat;
-  src: url("../assets/fonts/Montserrat-Black.ttf");
+  src: url("../assets/fonts/Montserrat-Black.woff2") format("woff2");
   font-weight: 900;
+  font-display: swap;
 }
 
 @font-face {
   font-family: Inter;
-  src: url("../assets/fonts/Inter-Regular.ttf");
+  src: url("../assets/fonts/Inter-Regular.woff2") format("woff2");
   font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
   font-family: Inter;
-  src: url("../assets/fonts/Inter-Medium.ttf");
+  src: url("../assets/fonts/Inter-Medium.woff2") format("woff2");
   font-weight: 600;
+  font-display: swap;
 }
 
 @font-face {
   font-family: Inter;
-  src: url("../assets/fonts/Inter-ExtraBold.ttf");
+  src: url("../assets/fonts/Inter-ExtraBold.woff2") format("woff2");
   font-weight: 800;
+  font-display: swap;
 }
 
 * {
@@ -127,6 +131,28 @@ body {
   @media screen and (max-width: variables.$high_res_tablet_width) {
     width: 100%;
   }
+
+  // Phones: swipe instead of big orange arrows covering the photo; first card starts at the gutter.
+  @media screen and (max-width: variables.$small_tablet_width) {
+    padding-inline: 16px !important;
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      display: none;
+    }
+  }
+}
+
+// Phones: nothing may push the page sideways.
+@media screen and (max-width: variables.$small_tablet_width) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  img {
+    max-width: 100%;
+  }
 }
 
 button.MuiButtonBase-root.MuiPaginationItem-root.MuiPaginationItem-sizeMedium.MuiPaginationItem-text.MuiPaginationItem-circular.Mui-selected.MuiPaginationItem-page.css-yuzg60-MuiButtonBase-root-MuiPaginationItem-root {
@@ -171,4 +197,5 @@ input[type=number] {
 
 .MuiBox-root.css-d4libm{
   width: 500px !important;
+  max-width: calc(100vw - 32px) !important;
 }
