@@ -97,8 +97,12 @@ const Footer = () => {
       toast.success(t("messages.email_subscribed"));
       setEmail("");
     } catch (error) {
-      // 4xx (422 from validation) = already subscribed / rejected by the server
-      if (error instanceof ApiError && error.status >= 400 && error.status < 500) {
+      // The API answers validation errors as HTTP 200 + {success:false, meta.validation_errors.email}.
+      // The format is checked above, so an email validation error here means "already subscribed".
+      if (
+        error instanceof ApiError &&
+        (error.validationErrors?.email || (error.status >= 400 && error.status < 500))
+      ) {
         toast.warning(t("messages.email_exists"));
       } else {
         toast.error(t("messages.unexpected_error"));
