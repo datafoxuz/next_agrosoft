@@ -15,7 +15,14 @@ const OG_LOCALES: Record<string, string> = {
   ru: "ru_RU",
   en: "en_US",
 };
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
+/** Branded share picture per section and language (public/og/{section}-{locale}.jpg). */
+const OG_SECTIONS = ["news", "blogs", "community", "deceases", "programs", "market", "weather", "about"];
+function sectionImage(path: string, locale: string): string {
+  const first = path.split("/")[1] || "";
+  const section = OG_SECTIONS.includes(first) ? first : "home";
+  const loc = SUPPORTED_LOCALES.includes(locale) ? locale : DEFAULT_LOCALE;
+  return `${SITE_URL}/og/${section}-${loc}.jpg`;
+}
 /** Detail pages whose content exists only in Uzbek (see canonical below). */
 const UZ_ONLY_CONTENT = /^\/community\/[^/]+$|^\/market\/[^/]+\/[^/]+$/;
 
@@ -103,7 +110,8 @@ const SEO = ({
     toPlainText(metaDescription) || defaultDescription,
     160
   );
-  const finalImage = image || DEFAULT_IMAGE;
+  // The page's own picture (news photo, question photo...), else the section's branded card.
+  const finalImage = image || sectionImage(currentPath, currentLocale);
   const robots = noindex
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large";
@@ -140,6 +148,9 @@ const SEO = ({
         <meta key="og:description" property="og:description" content={finalDescription} />
         <meta key="og:url" property="og:url" content={canonicalUrl} />
         <meta key="og:image" property="og:image" content={finalImage} />
+        <meta key="og:image:alt" property="og:image:alt" content={finalTitle} />
+        {!image ? <meta key="og:image:width" property="og:image:width" content="1200" /> : null}
+        {!image ? <meta key="og:image:height" property="og:image:height" content="630" /> : null}
         <meta key="og:site_name" property="og:site_name" content="AgroSoft" />
         <meta
           key="og:locale"
