@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useRouter } from "next/router";
 import SEO from "@/layouts/seo/seo";
 import { useTranslation } from "next-i18next";
 import { request } from "@/lib/request";
@@ -7,6 +8,18 @@ import { parseCookies } from "nookies";
 import dynamic from "next/dynamic";
 import { ParsedUrlQuery } from "querystring";
 import { data } from "@/data/interfaces";
+import { useMyContext } from "@/hooks/useMyContext";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import LogoutModal from "@/components/logoutModal/LogoutModal";
+import ProfileOverview, {
+  ProfileUser,
+  formatPhone,
+  initials,
+} from "@/components/account/overview/ProfileOverview";
 
 import styles from "./profile.module.scss";
 
@@ -40,7 +53,23 @@ const index = ({
   saved: data;
 }) => {
   const { t } = useTranslation("common");
-  const [tabId, setTabId] = useState<number>(1);
+  const { user: ctxUser } = useMyContext();
+  const router = useRouter();
+  // ?tab=3 deep-links straight to a section (1..5)
+  const [tabId, setTabId] = useState<number>(() => {
+    const n = Number(router.query.tab);
+    return n >= 1 && n <= 5 ? n : 1;
+  });
+  const [isLogoutOpen, setIsLogoutOpen] = useState<boolean>(false);
+  const me: ProfileUser = ctxUser?.data?.user ?? user?.data?.user ?? {};
+  const fullName =
+    [me.firstname, me.lastname].filter(Boolean).join(" ") ||
+    t("main_topics.default_name");
+
+  const changeTab = (id: number) => {
+    setTabId(id);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const siteWay = [
     {
@@ -54,22 +83,11 @@ const index = ({
   ];
 
   const sidebarLinks = [
-    {
-      title: t("account.personal_info.title"),
-      tabId: 1,
-    },
-    {
-      title: t("account.other_info.title"),
-      tabId: 2,
-    },
-    {
-      title: t("account.saved.title"),
-      tabId: 3,
-    },
-    {
-      title: t("account.my_products.title"),
-      tabId: 4,
-    },
+    { title: t("account.overview.title"), tabId: 1, icon: <PersonOutlineIcon /> },
+    { title: t("account.personal_info.title"), tabId: 2, icon: <BadgeOutlinedIcon /> },
+    { title: t("account.other_info.title"), tabId: 3, icon: <InfoOutlinedIcon /> },
+    { title: t("account.saved.title"), tabId: 4, icon: <BookmarkBorderIcon /> },
+    { title: t("account.my_products.title"), tabId: 5, icon: <Inventory2OutlinedIcon /> },
   ];
 
   return status === 200 ? (
@@ -82,28 +100,53 @@ const index = ({
         />
 
         <div className={styles.profile_wrapper}>
-          <div className={styles.sidebar}>
-            {sidebarLinks.map((item, index) => (
-              <p
-                className={styles.item}
-                key={index}
-                data-active={item.tabId == tabId}
-                onClick={() => setTabId(item.tabId)}
+          <aside className={styles.sidebar}>
+            <div className={styles.mini_profile}>
+              <div
+                className={styles.mini_avatar}
+                style={me.photo ? { backgroundImage: `url(${me.photo})` } : undefined}
               >
-                {item.title}
-              </p>
-            ))}
-          </div>
+                {!me.photo && initials(me)}
+              </div>
+              <div className={styles.mini_text}>
+                <p className={styles.mini_name}>{fullName}</p>
+                {me.phone && <p className={styles.mini_phone}>{formatPhone(me.phone)}</p>}
+              </div>
+            </div>
 
-          {tabId == 1 ? (
-            <PersonalInfo />
-          ) : tabId == 2 ? (
-            <AddintionalInfo />
-          ) : tabId == 3 ? (
-            <Saved data={saved} />
-          ) : tabId == 4 ? (
-            <MyProducts />
-          ) : null}
+            <nav className={styles.nav}>
+              {sidebarLinks.map((item) => (
+                <button
+                  type="button"
+                  className={styles.item}
+                  key={item.tabId}
+                  data-active={item.tabId == tabId}
+                  onClick={() => changeTab(item.tabId)}
+                >
+                  {item.icon}
+                  <span>{item.title}</span>
+                </button>
+              ))}
+            </nav>
+
+            <div className={styles.logout}>
+              <LogoutModal isOpen={isLogoutOpen} setIsOpen={setIsLogoutOpen} />
+            </div>
+          </aside>
+
+          <div className={styles.main}>
+            {tabId == 1 ? (
+              <ProfileOverview user={me} onEdit={changeTab} />
+            ) : tabId == 2 ? (
+              <PersonalInfo />
+            ) : tabId == 3 ? (
+              <AddintionalInfo />
+            ) : tabId == 4 ? (
+              <Saved data={saved} />
+            ) : tabId == 5 ? (
+              <MyProducts />
+            ) : null}
+          </div>
         </div>
       </div>
     </SEO>

@@ -186,6 +186,14 @@
     "per_kg": "per kg"
   },
   "account": {
+    "overview": {
+      "title": "My profile",
+      "edit": "Edit",
+      "member_since": "Member since",
+      "not_set": "Not set",
+      "verified": "Profile verified",
+      "complete_hint": "Complete your profile to get more relevant agronomist tips and market offers."
+    },
     "personal_info": {
       "firstname": "Firstname",
       "lastname": "Lastname",
@@ -196,7 +204,11 @@
     "other_info": {
       "title": "Other Information",
       "profession": "Profession",
-      "farms_territory": "Territory of farms (in hectares)"
+      "farms_territory": "Territory of farms (in hectares)",
+      "company_name": "Company name",
+      "address": "Address",
+      "address_placeholder": "District, neighborhood, street",
+      "region_country": "Region, country"
     },
     "saved": {
       "title": "Saved",
@@ -264,7 +276,10 @@
     }
   },
   "footer": {
-    "developed_by": "Developed by"
+    "developed_by": "Developed by",
+    "newsletter_sub": "New articles, disease alerts and agronomist tips delivered to your inbox.",
+    "sections": "Sections",
+    "company": "AgroSoft"
   },
   "messages": {
     "unexpected_error": "An unexpected error occurred. Please try again.",

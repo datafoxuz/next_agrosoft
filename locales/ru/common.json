@@ -181,6 +181,14 @@
     "per_kg": "за кг"
   },
   "account": {
+    "overview": {
+      "title": "Мой профиль",
+      "edit": "Редактировать",
+      "member_since": "С нами с",
+      "not_set": "Не указано",
+      "verified": "Профиль подтверждён",
+      "complete_hint": "Заполните профиль — так советы агронома и предложения рынка будут точнее."
+    },
     "personal_info": {
       "firstname": "Имя",
       "lastname": "Фамилия",
@@ -191,7 +199,11 @@
     "other_info": {
       "title": "Другая информация",
       "profession": "Профессия",
-      "farms_territory": "Территория ферм (в гектарах)"
+      "farms_territory": "Территория ферм (в гектарах)",
+      "company_name": "Название компании",
+      "address": "Адрес",
+      "address_placeholder": "Район, махалля, улица",
+      "region_country": "Регион, страна"
     },
     "saved": {
       "title": "Сохранено",
@@ -259,7 +271,10 @@
     }
   },
   "footer": {
-    "developed_by": "Разработано"
+    "developed_by": "Разработано",
+    "newsletter_sub": "Новые статьи, предупреждения о болезнях и советы агронома — прямо на вашу почту.",
+    "sections": "Разделы",
+    "company": "AgroSoft"
   },
   "messages": {
     "unexpected_error": "Произошла непредвиденная ошибка. Попробуйте ещё раз.",

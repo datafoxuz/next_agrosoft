@@ -181,6 +181,14 @@
     "per_kg": "kg uchun"
   },
   "account": {
+    "overview": {
+      "title": "Mening profilim",
+      "edit": "Tahrirlash",
+      "member_since": "Ro‘yxatdan o‘tgan",
+      "not_set": "Kiritilmagan",
+      "verified": "Profil to‘liq tasdiqlangan",
+      "complete_hint": "Profilingizni to‘ldiring — shunda agronom maslahatlari va bozor takliflari sizga mosroq bo‘ladi."
+    },
     "personal_info": {
       "firstname": "Ism",
       "lastname": "Familiya",
@@ -191,7 +199,11 @@
     "other_info": {
       "title": "Boshqa maʼlumotlar",
       "profession": "Kasbi",
-      "farms_territory": "Fermer xo‘jaliklari hududi (gektarlarda)"
+      "farms_territory": "Fermer xo‘jaliklari hududi (gektarlarda)",
+      "company_name": "Kompaniya nomi",
+      "address": "Manzil",
+      "address_placeholder": "Tuman, mahalla, ko‘cha",
+      "region_country": "Mintaqa, mamlakat"
     },
     "saved": {
       "title": "Saqlanganlar",
@@ -259,7 +271,10 @@
     }
   },
   "footer": {
-    "developed_by": "Ishlab chiqaruvchi:"
+    "developed_by": "Ishlab chiqaruvchi:",
+    "newsletter_sub": "Yangi maqolalar, kasalliklar haqida ogohlantirishlar va agronom maslahatlarini emailingizga yuboramiz.",
+    "sections": "Bo‘limlar",
+    "company": "AgroSoft"
   },
   "messages": {
     "unexpected_error": "Kutilmagan xatolik yuz berdi. Qayta urinib ko‘ring.",

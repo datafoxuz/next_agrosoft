@@ -9,7 +9,6 @@ import { useMyContext } from "@/hooks/useMyContext";
 import styles from "@/pages/account/profile.module.scss";
 
 import defaultImg from "@/assets/images/default_image.png";
-import LogoutModal from "@/components/logoutModal/LogoutModal";
 
 const PersonalInfo = () => {
   const { setUser, user } = useMyContext();
@@ -23,7 +22,6 @@ const PersonalInfo = () => {
   const [email, setEmail] = useState<string>();
   const [image, setImage] = useState<File | undefined | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [isShowModal, setIsShowModal] = useState<boolean>(false);
 
   useEffect(() => {
     setFName(user?.data.user.firstname ? user.data.user.firstname : "");
@@ -158,7 +156,6 @@ const PersonalInfo = () => {
                 {t("buttons.cancel")}
               </button>
             </div>
-            <LogoutModal isOpen={isShowModal} setIsOpen={setIsShowModal} />
           </div>
         )}
       </form>

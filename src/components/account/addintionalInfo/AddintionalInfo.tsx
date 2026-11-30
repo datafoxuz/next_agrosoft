@@ -15,6 +15,8 @@ type ProfileUser = {
   territory?: number | null;
   country_id?: number | null;
   region_id?: number | null;
+  company_name?: string | null;
+  address?: string | null;
 };
 
 const AddintionalInfo = () => {
@@ -27,6 +29,8 @@ const AddintionalInfo = () => {
   const [territory, setTerritory] = useState<string>("");
   const [countryId, setCountryId] = useState<string>("");
   const [regionId, setRegionId] = useState<string>("");
+  const [companyName, setCompanyName] = useState<string>("");
+  const [address, setAddress] = useState<string>("");
   const [countries, setCountries] = useState<Option[]>([]);
   const [regions, setRegions] = useState<Option[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -36,6 +40,8 @@ const AddintionalInfo = () => {
     setTerritory(me.territory != null ? String(me.territory) : "");
     setCountryId(me.country_id ? String(me.country_id) : "");
     setRegionId(me.region_id ? String(me.region_id) : "");
+    setCompanyName(me.company_name ?? "");
+    setAddress(me.address ?? "");
   }
 
   // Prefill from the logged-in user.
@@ -75,6 +81,8 @@ const AddintionalInfo = () => {
           territory: territory ? Number(territory) : null,
           country_id: countryId ? Number(countryId) : null,
           region_id: regionId ? Number(regionId) : null,
+          company_name: companyName.trim() || null,
+          address: address.trim() || null,
         },
         router.locale
       );
@@ -116,7 +124,7 @@ const AddintionalInfo = () => {
         </div>
 
         <div className={styles.input_label}>
-          <label htmlFor="country">{t("second_navbar.filter.location")}</label>
+          <label htmlFor="country">{t("account.other_info.region_country")}</label>
 
           <div className={styles.selects}>
             <select
@@ -134,7 +142,7 @@ const AddintionalInfo = () => {
               ))}
             </select>
             <select
-              aria-label={`${t("second_navbar.filter.location")}`}
+              aria-label={`${t("account.other_info.region_country")}`}
               value={regionId}
               onChange={(e) => setRegionId(e.target.value)}
             >
@@ -146,6 +154,29 @@ const AddintionalInfo = () => {
               ))}
             </select>
           </div>
+        </div>
+
+        <div className={styles.input_label}>
+          <label htmlFor="company">{t("account.other_info.company_name")}</label>
+          <input
+            type="text"
+            id="company"
+            maxLength={150}
+            value={companyName}
+            onChange={(e) => setCompanyName(e.target.value)}
+          />
+        </div>
+
+        <div className={styles.input_label}>
+          <label htmlFor="address">{t("account.other_info.address")}</label>
+          <input
+            type="text"
+            id="address"
+            maxLength={255}
+            placeholder={`${t("account.other_info.address_placeholder")}`}
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+          />
         </div>
 
         <div className={styles.button_wrapper}>
