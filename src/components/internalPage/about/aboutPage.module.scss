@@ -1,0 +1,588 @@
+@use "../../../styles/variables" as variables;
+
+$green: #008842;
+$green-dark: #00632f;
+$green-soft: #e6f5ed;
+$ink: #1b1f1c;
+$muted: #5d6660;
+$line: #e3e8e4;
+
+.page {
+  width: variables.$small_laptop_width;
+  max-width: 100%;
+  margin: 0 auto 80px;
+  color: $ink;
+  text-align: left;
+
+  @media screen and (max-width: variables.$small_laptop_width) {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+
+    @media screen and (max-width: variables.$default_tablet_width) {
+      font-size: 24px;
+    }
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+/* ---------- buttons */
+%btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn_primary {
+  @extend %btn;
+  background: $green;
+  color: #fff;
+
+  &:hover {
+    background: $green-dark;
+  }
+}
+
+.btn_ghost {
+  @extend %btn;
+  color: $green;
+  background: $green-soft;
+}
+
+.btn_tg {
+  @extend %btn;
+  background: #2aabee;
+  color: #fff;
+  margin-top: 22px;
+}
+
+/* ---------- hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 28px 0 56px;
+
+  @media screen and (max-width: variables.$small_laptop_width) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.hero_text {
+  h1 {
+    font-size: 52px;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 14px 0 20px;
+
+    @media screen and (max-width: variables.$default_tablet_width) {
+      font-size: 34px;
+    }
+  }
+
+  p {
+    font-size: 18px;
+    color: $muted;
+    max-width: 560px;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $green;
+  background: $green-soft;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero_visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 460px;
+
+  @media screen and (max-width: variables.$default_tablet_width) {
+    min-height: 420px;
+  }
+}
+
+.blob {
+  position: absolute;
+  inset: 30px 10px 10px;
+  border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%;
+  background: radial-gradient(circle at 30% 30%, #b9e6cc, #6cc496 60%, $green 100%);
+  opacity: 0.9;
+}
+
+.phone {
+  position: relative;
+  width: 290px;
+  border-radius: 34px;
+  background: #fff;
+  padding: 14px 14px 22px;
+  box-shadow: 0 30px 60px -20px rgba(0, 60, 30, 0.45), 0 0 0 8px #1b1f1c;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phone_bar {
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: $green;
+  padding: 8px 0 6px;
+  border-bottom: 1px solid $line;
+}
+
+.bubble {
+  font-size: 13px;
+  line-height: 1.45;
+  border-radius: 16px;
+  padding: 10px 12px;
+
+  b {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+}
+
+.bubble_q {
+  background: #f2f4f3;
+  border-top-left-radius: 4px;
+  margin-right: 24px;
+
+  b {
+    color: #4b6cb7;
+  }
+}
+
+.leaf_photo {
+  height: 92px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 70% 35%, rgba(214, 178, 48, 0.85) 0 14%, transparent 15%),
+    radial-gradient(circle at 35% 65%, rgba(200, 160, 40, 0.7) 0 10%, transparent 11%),
+    linear-gradient(135deg, #3f9b4f, #2c7a3c 60%, #1e5c2b);
+}
+
+.bubble_a {
+  background: $green-soft;
+  border: 1px solid #bfe3cc;
+  border-top-right-radius: 4px;
+  margin-left: 24px;
+
+  b {
+    color: $green-dark;
+  }
+}
+
+.bubble_b {
+  background: #fff7e6;
+  border-top-right-radius: 4px;
+  margin-left: 40px;
+
+  b {
+    color: #b26a00;
+  }
+}
+
+/* ---------- stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid $line;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+
+  @media screen and (max-width: variables.$small_laptop_width) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat {
+  padding: 26px 22px;
+  border-right: 1px solid $line;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  @media screen and (max-width: variables.$small_laptop_width) {
+    border-bottom: 1px solid $line;
+
+    &:nth-child(2n) {
+      border-right: none;
+    }
+
+    &:last-child {
+      grid-column: 1 / -1;
+      border-bottom: none;
+    }
+  }
+
+  strong {
+    display: block;
+    font-size: 34px;
+    font-weight: 800;
+    color: $green;
+    letter-spacing: -0.02em;
+  }
+
+  span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    color: $muted;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- sections */
+.section {
+  margin-top: 88px;
+
+  @media screen and (max-width: variables.$default_tablet_width) {
+    margin-top: 60px;
+  }
+}
+
+.section_head {
+  max-width: 680px;
+  margin-bottom: 32px;
+
+  p {
+    margin-top: 12px;
+    font-size: 17px;
+    color: $muted;
+  }
+}
+
+.problems {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  @media screen and (max-width: variables.$default_tablet_width) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.problem {
+  padding: 28px;
+  border-radius: 22px;
+  background: #fbf7ef;
+  border: 1px solid #f0e6d2;
+
+  h3 {
+    margin: 12px 0 8px;
+  }
+
+  p {
+    color: $muted;
+    font-size: 15px;
+  }
+}
+
+.problem_num {
+  font-size: 14px;
+  font-weight: 800;
+  color: #c27c0e;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+
+  @media screen and (max-width: variables.$small_laptop_width) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (max-width: variables.$small_tablet_width) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature {
+  position: relative;
+  display: block;
+  padding: 26px 24px 28px;
+  border-radius: 22px;
+  border: 1px solid $line;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 17px;
+  }
+
+  p {
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+.feature_link:hover {
+  border-color: #9fd6b7;
+  box-shadow: 0 14px 30px -18px rgba(0, 100, 50, 0.4);
+  transform: translateY(-2px);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: $green-soft;
+  color: $green;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.more {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  color: $green;
+  font-weight: 700;
+}
+
+/* ---------- steps */
+.steps_wrap {
+  padding: 48px;
+  border-radius: 32px;
+  background: linear-gradient(160deg, #0b7a40, #00562a);
+  color: #fff;
+
+  @media screen and (max-width: variables.$default_tablet_width) {
+    padding: 32px 22px;
+  }
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+
+  @media screen and (max-width: variables.$default_tablet_width) {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    h3 {
+      margin: 16px 0 8px;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 15px;
+    }
+  }
+}
+
+.step_num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: $green;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* ---------- telegram + team */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media screen and (max-width: variables.$default_tablet_width) {
+    grid-template-columns: 1fr;
+  }
+
+  p {
+    margin-top: 14px;
+    color: $muted;
+    font-size: 16px;
+  }
+}
+
+.tg {
+  padding: 36px;
+  border-radius: 28px;
+  background: #eaf6fd;
+  border: 1px solid #cbe8f8;
+}
+
+.team {
+  padding: 36px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid $line;
+
+  h3 {
+    margin-top: 26px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $muted;
+  }
+}
+
+.contacts {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid $line;
+    font-size: 15px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    span {
+      color: $muted;
+    }
+
+    a {
+      color: $ink;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: $green;
+      }
+    }
+  }
+}
+
+/* ---------- final */
+.final {
+  margin-top: 88px;
+  padding: 56px 32px;
+  border-radius: 32px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(135deg, $green, #00562a);
+
+  p {
+    margin: 12px auto 0;
+    max-width: 520px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+  }
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  text-align: left;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  span {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+}
+
+.store_light {
+  background: #fff;
+  color: $ink;
+}

@@ -273,5 +273,107 @@
     "answer_failed": "Javobni yuborib bo‘lmadi",
     "question_failed": "Savolni yuborib bo‘lmadi",
     "nothing_found": "Ma’lumot topilmadi"
+  },
+  "about_page": {
+    "eyebrow": "Biz haqimizda",
+    "title": "Dehqonning cho‘ntagidagi agronom",
+    "lead": "AgroSoft — O‘zbekiston dehqon va fermerlari uchun raqamli yordamchi. Ekin kasalligini rasmdan aniqlash, agronom maslahati, savol-javoblar, ob-havo va bozor — hammasi bitta ilovada, o‘z tilingizda.",
+    "cta_app": "Ilovani yuklab olish",
+    "cta_ask": "Savol berish",
+    "stats": {
+      "questions": "savol-javob",
+      "answers": "javob va maslahat",
+      "articles": "maqola va yangilik",
+      "groups": "Telegram guruhi ulangan",
+      "langs": "til: o‘zbek, rus, ingliz"
+    },
+    "why_title": "Nega AgroSoft kerak?",
+    "why_lead": "Qishloqda yaxshi agronom topish qiyin, kasallik esa kutib turmaydi. Biz dehqon duch keladigan uchta muammoni hal qilamiz.",
+    "problems": [
+      {
+        "title": "Maslahat uzoqda",
+        "text": "Har qishloqda agronom yo‘q. Savol berish uchun shaharga borish yoki tanish qidirish kerak bo‘ladi."
+      },
+      {
+        "title": "Kasallik kech aniqlanadi",
+        "text": "Barg sarg‘aygani sezilguncha kasallik tarqalib bo‘ladi va hosilning katta qismi yo‘qoladi."
+      },
+      {
+        "title": "Foydali javoblar yo‘qoladi",
+        "text": "Telegram guruhlaridagi qimmatli maslahatlar bir haftadan keyin yangi xabarlar ostida qolib ketadi."
+      }
+    ],
+    "features_title": "Ilovada nimalar bor",
+    "features": [
+      {
+        "title": "AI shifokor",
+        "text": "Barg yoki meva rasmini yuboring — sun’iy intellekt kasallikni aniqlaydi va davolash rejasini beradi.",
+        "link": ""
+      },
+      {
+        "title": "Fermerlar jamiyati",
+        "text": "Savol bering: AgroSoft AI bir necha daqiqada javob yozadi, keyin agronom va tajribali dehqonlar qo‘shiladi.",
+        "link": "/community"
+      },
+      {
+        "title": "Kasalliklar ensiklopediyasi",
+        "text": "Ekin kasalliklari va zararkunandalar: belgilari, sabablari, oldini olish va davolash usullari.",
+        "link": "/deceases"
+      },
+      {
+        "title": "Maqola va yangiliklar",
+        "text": "Dehqonchilik bo‘yicha amaliy maqolalar, subsidiyalar va soha yangiliklari — uch tilda.",
+        "link": "/blogs"
+      },
+      {
+        "title": "Ob-havo va maslahat",
+        "text": "Viloyatingiz ob-havosi va unga qarab kunlik tavsiya: qachon sug‘orish, qachon dori sepish.",
+        "link": "/weather"
+      },
+      {
+        "title": "Agrobozor",
+        "text": "Hosil, ko‘chat, urug‘, o‘g‘it va texnikani bepul e’lon qilib soting yoki xarid qiling.",
+        "link": "/market"
+      },
+      {
+        "title": "Aqlli issiqxona",
+        "text": "Harorat va namlikni telefondan kuzating, isitgich va nasosni masofadan boshqaring.",
+        "link": ""
+      },
+      {
+        "title": "Mutaxassis bilan chat",
+        "text": "Murakkab holatda agronom bilan to‘g‘ridan-to‘g‘ri yozishing va shaxsiy maslahat oling.",
+        "link": ""
+      }
+    ],
+    "steps_title": "Qanday ishlaydi",
+    "steps": [
+      {
+        "title": "Ilovani yuklang",
+        "text": "App Store yoki Google Play’dan bepul o‘rnating va telefon raqamingiz bilan kiring."
+      },
+      {
+        "title": "Rasm yuboring yoki so‘rang",
+        "text": "Muammoni o‘z so‘zingiz bilan yozing va rasmini qo‘shing — lotin yoki kirillda, farqi yo‘q."
+      },
+      {
+        "title": "Javob oling",
+        "text": "AI darhol yo‘l ko‘rsatadi, agronomlar aniqlashtiradi. Javob sizda saqlanib qoladi."
+      }
+    ],
+    "tg_title": "Telegram guruhlari bilan birga",
+    "tg_text": "Mashhur dehqonchilik guruhlaridagi savol-javoblar avtomatik ravishda Jamiyatga saqlanadi: reklama va spam filtrlanadi, javoblar esa qidiruvda topiladi. Telegram akkauntingizni bog‘lasangiz, guruhda bergan savollaringiz ilovadagi «Mening savollarim» bo‘limida ko‘rinadi.",
+    "tg_button": "Telegram kanalimiz",
+    "team_title": "Jamoa",
+    "team_text": "AgroSoft’ni O‘zbekistondagi DataFox dasturchilar jamoasi agronomlar bilan birga ishlab chiqmoqda. Biz har oy yangi imkoniyat qo‘shamiz va fikringizni eshitamiz.",
+    "contacts_title": "Bog‘lanish",
+    "phone": "Telefon",
+    "email": "Email",
+    "final_title": "Hosilingizni AgroSoft bilan asrang",
+    "final_text": "Ilova bepul. Bugun yuklab oling va birinchi savolingizni bering.",
+    "mock_q": "Pomidor barglari sarg‘ayib, chetlari qurib qolyapti. Nima qilsam bo‘ladi?",
+    "mock_a": "Rasmga qaraganda, bu fuzarioz so‘lishining boshlanishi. Zararlangan barglarni olib tashlang, sug‘orishni kamaytiring…",
+    "mock_b": "To‘g‘ri, ildiz atrofiga fungitsid quying 👍",
+    "mock_agronom": "Agronom"
   }
 }

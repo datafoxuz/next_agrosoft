@@ -278,5 +278,107 @@
     "answer_failed": "Failed to send the answer",
     "question_failed": "Failed to send the question",
     "nothing_found": "Nothing found"
+  },
+  "about_page": {
+    "eyebrow": "About us",
+    "title": "An agronomist in every farmer’s pocket",
+    "lead": "AgroSoft is a digital assistant for farmers in Uzbekistan. Photo-based disease detection, agronomist advice, Q&A, weather and a marketplace — all in one app, in your language.",
+    "cta_app": "Download the app",
+    "cta_ask": "Ask a question",
+    "stats": {
+      "questions": "questions and answers",
+      "answers": "answers and tips",
+      "articles": "articles and news",
+      "groups": "Telegram groups connected",
+      "langs": "languages: Uzbek, Russian, English"
+    },
+    "why_title": "Why AgroSoft?",
+    "why_lead": "Good agronomists are hard to find in the village, and diseases don’t wait. We solve three problems every farmer faces.",
+    "problems": [
+      {
+        "title": "Advice is far away",
+        "text": "Not every village has an agronomist. Asking a question often means a trip to town or searching for contacts."
+      },
+      {
+        "title": "Diseases are spotted late",
+        "text": "By the time leaves turn yellow, the disease has spread and much of the harvest is lost."
+      },
+      {
+        "title": "Useful answers get lost",
+        "text": "Valuable tips in Telegram groups sink under new messages within a week."
+      }
+    ],
+    "features_title": "What’s inside the app",
+    "features": [
+      {
+        "title": "AI doctor",
+        "text": "Send a photo of a leaf or fruit — AI identifies the disease and gives a treatment plan.",
+        "link": ""
+      },
+      {
+        "title": "Farmers’ community",
+        "text": "Ask a question: AgroSoft AI answers within minutes, then agronomists and experienced farmers join in.",
+        "link": "/community"
+      },
+      {
+        "title": "Disease encyclopedia",
+        "text": "Crop diseases and pests: symptoms, causes, prevention and treatment.",
+        "link": "/deceases"
+      },
+      {
+        "title": "Articles and news",
+        "text": "Practical farming articles, subsidies and industry news — in three languages.",
+        "link": "/blogs"
+      },
+      {
+        "title": "Weather and tips",
+        "text": "Your region’s weather with daily advice: when to water, when to spray.",
+        "link": "/weather"
+      },
+      {
+        "title": "Agro marketplace",
+        "text": "Post free listings to sell or buy harvest, seedlings, seeds, fertiliser and machinery.",
+        "link": "/market"
+      },
+      {
+        "title": "Smart greenhouse",
+        "text": "Monitor temperature and humidity from your phone, control heaters and pumps remotely.",
+        "link": ""
+      },
+      {
+        "title": "Chat with an expert",
+        "text": "For difficult cases, message an agronomist directly and get personal advice.",
+        "link": ""
+      }
+    ],
+    "steps_title": "How it works",
+    "steps": [
+      {
+        "title": "Install the app",
+        "text": "Free on the App Store or Google Play, sign in with your phone number."
+      },
+      {
+        "title": "Send a photo or a question",
+        "text": "Describe the problem in your own words and add a photo."
+      },
+      {
+        "title": "Get an answer",
+        "text": "AI points the way at once, agronomists add details. The answer stays with you."
+      }
+    ],
+    "tg_title": "Together with Telegram groups",
+    "tg_text": "Questions and answers from popular farming groups are saved to the Community automatically: ads and spam are filtered out, and answers are searchable. Link your Telegram and the questions you asked in groups appear under “My questions”.",
+    "tg_button": "Our Telegram channel",
+    "team_title": "Team",
+    "team_text": "AgroSoft is built by DataFox, a software team from Uzbekistan, together with agronomists. We ship new features every month and listen to your feedback.",
+    "contacts_title": "Contact",
+    "phone": "Phone",
+    "email": "Email",
+    "final_title": "Protect your harvest with AgroSoft",
+    "final_text": "The app is free. Download it today and ask your first question.",
+    "mock_q": "My tomato leaves are turning yellow and drying at the edges. What should I do?",
+    "mock_a": "From the photo this looks like early Fusarium wilt. Remove affected leaves and water less…",
+    "mock_b": "Right, also drench the roots with a fungicide 👍",
+    "mock_agronom": "Agronomist"
   }
 }
