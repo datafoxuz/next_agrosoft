@@ -24,7 +24,9 @@ import ShareIcon from "@mui/icons-material/Share";
 type ArticleInternalPageProps = {
   data: blog | article;
   similar?: (blog | article)[];
-  type: "blogs" | "articles";
+  type: "blogs" | "articles" | "programs";
+  /** Small labels under the title (programs: place, crop, duration). */
+  badges?: string[];
 };
 
 const stripHtml = (value?: string | null): string => {
@@ -46,6 +48,7 @@ const ArticleInternalPage = ({
   data,
   similar = [],
   type,
+  badges = [],
 }: ArticleInternalPageProps) => {
   const { user } = useMyContext();
   const { t } = useTranslation("common");
@@ -152,7 +155,7 @@ const ArticleInternalPage = ({
         type="article"
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": type === "blogs" ? "BlogPosting" : "NewsArticle",
+          "@type": type === "blogs" ? "BlogPosting" : type === "programs" ? "HowTo" : "NewsArticle",
           headline: metaTitle.slice(0, 110),
           description: metaDescription,
           image: hasImage(data.image) ? [data.image] : undefined,
@@ -195,6 +198,13 @@ const ArticleInternalPage = ({
         </div>
 
         <h1 className={styles.title}>{stripHtml(data.title)}</h1>
+        {badges.length ? (
+          <div className={styles.badges}>
+            {badges.map((b) => (
+              <span key={b} className={styles.badge}>{b}</span>
+            ))}
+          </div>
+        ) : null}
 
         <div className={styles.section}>
           {"created_at" in data && data.created_at ? (

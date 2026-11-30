@@ -55,6 +55,10 @@ const BurgerMenu = ({
       url: "/blogs",
     },
     {
+      title: t("main_topics.programs"),
+      url: "/programs",
+    },
+    {
       title: t("main_topics.market"),
       url: "/market",
     },

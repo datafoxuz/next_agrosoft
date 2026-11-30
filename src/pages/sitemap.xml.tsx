@@ -17,6 +17,7 @@ type Entry = {
 const STATIC_PAGES: { path: string; changefreq: Entry["changefreq"]; priority: number }[] = [
   { path: "", changefreq: "daily", priority: 1.0 },
   { path: "/blogs", changefreq: "daily", priority: 0.9 },
+  { path: "/programs", changefreq: "weekly", priority: 0.9 },
   { path: "/deceases", changefreq: "weekly", priority: 0.9 },
   { path: "/community", changefreq: "daily", priority: 0.8 },
   { path: "/market", changefreq: "daily", priority: 0.7 },
@@ -34,6 +35,7 @@ const DYNAMIC: {
   priority: number;
 }[] = [
   { api: "/blogs/blogs-with-pagination?perPage=1000", key: "blogs", prefix: "/blogs", changefreq: "weekly", priority: 0.8 },
+  { api: "/programs?per_page=48", key: "programs", prefix: "/programs", changefreq: "monthly", priority: 0.8 },
   { api: "/deceases/get-deceases?perPage=1000", key: "deceases", prefix: "/deceases", changefreq: "monthly", priority: 0.8 },
   { api: "/community/index?perPage=1000", key: "problems", prefix: "/community", changefreq: "weekly", priority: 0.6 },
   { api: "/articles/articles-with-pagination?perPage=1000", key: "articles", prefix: "/news", changefreq: "weekly", priority: 0.6 },

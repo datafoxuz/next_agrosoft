@@ -1,0 +1,212 @@
+@use "../../styles/variables" as variables;
+
+$green: #008842;
+$line: #e3ebe6;
+$muted: #6c7a72;
+
+.page {
+  @extend %container;
+  margin-bottom: 96px;
+
+  @media screen and (max-width: variables.$small_tablet_width) {
+    padding-inline: 16px;
+    margin-bottom: 56px;
+  }
+}
+
+.lead {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: $muted;
+  margin-bottom: 24px;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid $line;
+  background: #fff;
+  color: #2f3330;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: #b0dac4;
+  }
+
+  &[data-active="true"] {
+    background: $green;
+    border-color: $green;
+    color: #fff;
+  }
+}
+
+/* ---------- Grid + card ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  @media screen and (max-width: variables.$small_laptop_width) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media screen and (max-width: variables.$small_tablet_width) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 1px solid $line;
+  background: #fff;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 56, 27, 0.1);
+  }
+}
+
+.card_media {
+  position: relative;
+}
+
+.card_image {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+
+  @media screen and (max-width: variables.$small_tablet_width) {
+    height: 180px;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 56, 27, 0.8);
+  backdrop-filter: blur(4px);
+
+  &[data-place="dala"] {
+    background: rgba(242, 124, 28, 0.9);
+  }
+}
+
+.card_body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 22px;
+  flex: 1;
+}
+
+.crop {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: $green;
+}
+
+.card_title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #101211;
+}
+
+.card_summary {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $muted;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.duration {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f3330;
+
+  svg {
+    font-size: 16px;
+    color: $green;
+  }
+}
+
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: $muted;
+}
+
+/* ---------- Detail extras ---------- */
+.meta_row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+
+.meta_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e6f3ec;
+  color: $green;
+  font-size: 13px;
+  font-weight: 600;
+
+  svg {
+    font-size: 16px;
+  }
+}

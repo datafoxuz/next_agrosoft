@@ -11,7 +11,8 @@
     "default_name": "Ism Familiya",
     "acc_info": "Shaxsiy hisob",
     "question_created": "Savol muvofaqqiyatli yaratildi",
-    "answer_created": "Javob muvofaqqiyatli yaratildi"
+    "answer_created": "Javob muvofaqqiyatli yaratildi",
+    "programs": "Dasturlar"
   },
   "buttons": {
     "read_all": "Barchasini o'qish",
@@ -449,5 +450,14 @@
     "done_text": "Moderator tekshirganidan so‘ng e’lon agrobozorda chiqadi. Odatda bu bir necha soat oladi.",
     "to_market": "Agrobozorga o‘tish",
     "add_more": "Yana e’lon joylash"
+  },
+  "programs": {
+    "seo_title": "Yetishtirish dasturlari — bodring, pomidor, qalampir, ko‘kat",
+    "lead": "Issiqxona va dalada ekin yetishtirishning bosqichma-bosqich dasturlari: ekishdan hosilgacha — harorat, sug‘orish, o‘g‘itlash va himoya.",
+    "all_places": "Hammasi",
+    "all_crops": "Barcha ekinlar",
+    "place": "Qayerda",
+    "crop": "Ekin",
+    "empty": "Bu bo‘limda hozircha dastur yo‘q."
   }
 }

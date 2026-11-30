@@ -12,7 +12,8 @@
     "acc_info": "Personal account",
     "question_created": "Question created successfully",
     "answer_created": "Answer created successfully",
-    "diseases": "Diseases"
+    "diseases": "Diseases",
+    "programs": "Programs"
   },
   "buttons": {
     "read_all": "Read All",
@@ -454,5 +455,14 @@
     "done_text": "It will appear on the marketplace once a moderator checks it — usually within a few hours.",
     "to_market": "Go to marketplace",
     "add_more": "Post another"
+  },
+  "programs": {
+    "seo_title": "Growing programs — cucumber, tomato, pepper, greens",
+    "lead": "Step-by-step growing programs for greenhouse and open field: from sowing to harvest — temperature, watering, feeding and protection.",
+    "all_places": "All",
+    "all_crops": "All crops",
+    "place": "Where",
+    "crop": "Crop",
+    "empty": "No programs in this section yet."
   }
 }

@@ -193,6 +193,23 @@
     }
   }
 
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 4px;
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e6f3ec;
+      color: #008842;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+
   .date {
     color: #a7a7a7;
     font-size: 12px;

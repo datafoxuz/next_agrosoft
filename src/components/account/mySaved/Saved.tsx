@@ -27,8 +27,8 @@ const Saved = ({ data }: { data: data }) => {
       type: "deceases",
     },
     {
-      title: t("account.saved.products"),
-      type: "products",
+      title: t("main_topics.programs"),
+      type: "programs",
     },
   ];
 

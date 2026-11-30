@@ -123,6 +123,7 @@ const Footer = () => {
     { href: "/community", label: t("main_topics.community") },
     { href: "/deceases", label: t("main_topics.diseases") },
     { href: "/blogs", label: t("main_topics.blogs") },
+    { href: "/programs", label: t("main_topics.programs") },
     { href: "/market", label: t("main_topics.market") },
   ];
 
