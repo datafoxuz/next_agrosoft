@@ -6,10 +6,10 @@ import { cardTypes } from "@/data/interfaces";
 
 import styles from "./topcards.module.scss";
 
-import articles from "@/assets/images/topcard_blogs.png";
-import community from "@/assets/images/topcard_community.png";
-import deceases from "@/assets/images/topcard_deceases.png";
-import market from "@/assets/images/topcard_market.png";
+import articles from "@/assets/images/topcard_blogs.jpg";
+import community from "@/assets/images/topcard_community.jpg";
+import deceases from "@/assets/images/topcard_deceases.jpg";
+import market from "@/assets/images/topcard_market.jpg";
 
 const TopCards = () => {
   const { t } = useTranslation("common");
